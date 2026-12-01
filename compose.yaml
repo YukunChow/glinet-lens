@@ -1,0 +1,18 @@
+services:
+  glinet-lens:
+    build: .
+    image: glinet-lens:latest
+    container_name: glinet-lens
+    restart: unless-stopped
+    # Host networking lets "Local network" latency measure your real LAN gateway
+    # (on Linux). On Docker Desktop, remove this line and use `ports` instead.
+    network_mode: host
+    # ports:
+    #   - "8090:8090"
+    environment:
+      - TZ=Asia/Shanghai
+    volumes:
+      - glinet-lens-data:/data
+
+volumes:
+  glinet-lens-data:

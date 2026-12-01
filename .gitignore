@@ -1,0 +1,37 @@
+# Build output
+bin/
+dist/
+web/dist/
+*.exe
+*.test
+*.out
+coverage.*
+
+# Dependencies
+node_modules/
+web/node_modules/
+
+# Local data (router credentials live in the SQLite database — never commit it)
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+Thumbs.db

@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --app-frame: #f3f4f6;
+    --surface-primary: #ffffff;
+    --surface-secondary: #f9fafb;
+    --surface-hover: #f4f4f5;
+    --border-subtle: #e5e7eb;
+    --border-strong: #d1d5db;
+    --ink-primary: #111827;
+    --ink-secondary: #4b5563;
+    --ink-muted: #9ca3af;
+  }
+
+  html.dark {
+    --app-frame: #09090b;
+    --surface-primary: #111113;
+    --surface-secondary: #161618;
+    --surface-hover: #1c1c1f;
+    --border-subtle: #232326;
+    --border-strong: #323236;
+    --ink-primary: #f4f4f5;
+    --ink-secondary: #a1a1aa;
+    --ink-muted: #71717a;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    background-color: var(--app-frame);
+    color: var(--ink-primary);
+    font-size: 13px;
+    line-height: 1.45;
+    letter-spacing: -0.006em;
+    overflow-x: hidden;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    letter-spacing: -0.015em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision hairline panel */
+.panel {
+  background-color: var(--surface-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.panel-subtle {
+  background-color: var(--surface-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(161, 161, 170, 0.5);
+}
+
+/* Topology links: dashes travel along the link (router → device = download direction) */
+@keyframes lens-flow-10 {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+@keyframes lens-flow-20 {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lens-flow {
+    animation: none !important;
+  }
+}
+
+@layer components {
+  .mg-page { @apply mx-auto w-full max-w-5xl space-y-4; }
+  .mg-card { @apply space-y-4 rounded-xl border p-4 sm:p-5; border-color:var(--border-subtle); background:var(--surface-primary); }
+  .mg-title { @apply text-sm font-semibold; }
+  .mg-muted { @apply text-xs leading-relaxed; color:var(--ink-secondary); }
+  .mg-head { @apply flex flex-wrap items-center justify-between gap-3; }
+  .mg-btn { @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors disabled:cursor-default disabled:opacity-40; border-color:var(--border-subtle); background:var(--surface-primary); }
+  .mg-btn:hover:enabled { background:var(--surface-hover); border-color:var(--border-strong); }
+  .mg-primary, .mg-primary:hover:enabled { background:var(--ink-primary); color:var(--surface-primary); border-color:var(--ink-primary); }
+  .mg-input { @apply min-w-0 w-full rounded-md border px-2.5 py-2 text-xs outline-none focus:ring-2 focus:ring-emerald-500/40; background:var(--surface-primary); border-color:var(--border-strong); color:var(--ink-primary); }
+  .mg-field { @apply flex min-w-0 flex-col gap-1.5 text-xs font-medium; color:var(--ink-secondary); }
+  .mg-error { @apply rounded-md bg-red-50 px-3 py-2 text-xs text-red-700 dark:bg-red-950/30 dark:text-red-300; }
+  .mg-grid { @apply grid gap-3 sm:grid-cols-2; }
+  .mg-line { @apply flex flex-wrap items-center justify-between gap-2; }
+  .mg-item { @apply rounded-lg border px-3 py-3 sm:px-4; border-color:var(--border-subtle); }
+  .mg-section { @apply rounded-lg border p-3 sm:p-4; border-color:var(--border-subtle); background:var(--surface-secondary); }
+  .mg-state { @apply inline-flex items-center gap-1.5 text-[11px] font-medium; color:var(--ink-secondary); }
+  .mg-state[data-on=true] { @apply text-emerald-700 dark:text-emerald-400; }
+  .mg-state::before { content:''; @apply size-1.5 shrink-0 rounded-full bg-current; }
+}
